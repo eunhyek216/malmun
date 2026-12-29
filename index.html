@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>말문 트기</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b7780">
+<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#eef7f6;color:#14282b;font:17px/1.6 system-ui,sans-serif;text-align:center;padding:20px;box-sizing:border-box}img{width:112px;border-radius:26px}a,button{font:inherit;border:0;border-radius:999px;padding:12px 26px;background:#0b7780;color:#fff;text-decoration:none}</style></head><body>
+<img src="icon-192.png" alt=""><b>말문 트기</b>
+<button id="i" hidden>앱 설치하기</button>
+<a href="https://claude.ai/artifact/UdUBsBoxUJhi1wt2jTMfJo">공부 시작</a>
+<script>
+const url=document.querySelector('a').href;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+if(matchMedia('(display-mode: standalone)').matches)location.href=url;
+let p;addEventListener('beforeinstallprompt',e=>{e.preventDefault();p=e;i.hidden=false});
+i.onclick=()=>{p.prompt();i.hidden=true};
+</script></body></html>
